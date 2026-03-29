@@ -23,4 +23,18 @@ public class TaskManager {
         tasks.forEach(System.out::println);
     }
 
+    public void markTaskAsCompleted(int id) {
+        tasks.stream()
+                .filter(t -> t.getId() == id)
+                .findFirst()
+                .ifPresent(Task::setCompleted);
+
+        System.out.println("Task completed: " + id);
+    }
+
+    public void deleteTask(int id) {
+        tasks.removeIf(t -> t.getId() == id);
+        System.out.println("Task deleted: " + id);
+    }
+
 }
